@@ -1,6 +1,6 @@
 # Nacho's Library
 
-A personal, curated collection of **prompts, skills, and workflows** for AI coding
+A personal, curated collection of **prompts, skills, workflows, and agents** for AI coding
 agents (Claude · Codex · Gemini), gathered from many people and places so I can
 browse and filter them through my own IDE ([Nacho's IDE](https://github.com/Ithelastghostl/agent-ide)).
 
@@ -15,7 +15,12 @@ listed here and want it changed or removed, open an issue and I'll fix it prompt
 skills/<name>/SKILL.md     # a skill — YAML frontmatter (name, description) + body
 prompts/<name>.md          # a reusable prompt — frontmatter (description) + body
 workflows/<name>.js        # a multi-phase workflow — export const meta = { name, description, phases }
+agents/<slug>.md           # a subagent — frontmatter (name, description, tools) + # Instructions / # Data / # Context
 ```
+
+Agent authoring rules live in [`AGENT-PRINCIPLES.md`](AGENT-PRINCIPLES.md); `agents/index.md`
+is the routing catalog (which agent for which task), and `agents/MANIFEST` gates which
+slugs propagate into Claude Code configs.
 
 These are plain files in the formats the agent CLIs already read natively, so they
 work whether you use them through the IDE or directly.
@@ -33,7 +38,7 @@ All third-party items retain their original licenses. Sources are credited here.
 
 | Item | Category | Author / Source | Original license | Link |
 |------|----------|-----------------|------------------|------|
-| _(none yet — items added as the library is curated)_ | | | | |
+| Useful Subagents (council + verifier, 7 agents) | agents | Ithelastghostl — methodology inspired by public "roast council / independent verifier" community patterns | repo LICENSE | `agents/` |
 
 > When adding an item from an external source, add a row here with the author,
 > the item's original license, and a link to the source. Items I write myself are
